@@ -1,0 +1,1272 @@
+{
+  "info": {
+    "_postman_id": "0787ab67-8923-4951-8be2-a396ee506809",
+    "name": "Курсовая Тесты",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54749938",
+    "_collection_link": "https://go.postman.co/collection/54749938-0787ab67-8923-4951-8be2-a396ee506809?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Users Get",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Get Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Users Get To Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Get by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Get By id Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Users Get By id To Not Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.not.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Post valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Post Valid data Have Right Status Code\", function () {\n    pm.response.to.have.status(201);\n});\npm.test(\"Test Users Post Valid data Have Right Response Data\", function () {\n    const jsonData = pm.response.json();\n    pm.expect(jsonData.full_name).to.eql(\"Фамилия Имя Отчество\");\n    pm.expect(jsonData.group).to.eql(\"Исп-423т\");\n    pm.expect(jsonData).to.have.property(\"id\");\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"full_name\": \"Фамилия Имя Отчество\",\r\n    \"group\": \"Исп-423т\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Post invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Post Invalid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Test Users Post Invalid data Have Property Error\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"full_name\": \"Фамилия И Отчество\",\r\n    \"group\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Put valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Put Valid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\npm.test(\"Test Users Post Valid data Have Right Response Data\", function () {\r\n    const jsonData = pm.response.json();\r\n    pm.expect(jsonData.full_name).to.eql(\"Фамилия Имя Отчество Отчество\");\r\n    pm.expect(jsonData.group).to.eql(\"Исп-423т\");\r\n    pm.expect(jsonData).to.have.property(\"id\");\r\n    pm.expect(jsonData.id).to.eql(3)\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"full_name\": \"Фамилия Имя Отчество Отчество\",\r\n    \"group\": \"Исп-423т\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Put invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Put Invalid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\npm.test(\"Test Users Put Invalid data Have Property Error\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"full_name\": \"Фамилия\",\r\n    \"group\": \"Исп-423т\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Users Delete Have Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(204);\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/users/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "users",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Event",
+      "item": [
+        {
+          "name": "Event Get",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Get Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Event Get To Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Get by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Get By id Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Event Get By id To Not Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.not.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Post valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Post Valid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Test Event Post Valid data Have Right Response Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.name).to.eql(\"Название мероприятия\");",
+                  "    pm.expect(jsonData.date).to.eql(\"21.01.2026\");",
+                  "    pm.expect(jsonData.description).to.eql(\"Описание мероприятия\");",
+                  "    pm.expect(jsonData.level_name).to.eql(\"Вологда\");",
+                  "});",
+                  "pm.test(\"Test Event Post Valid data Have Property Id\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"21.01.2026\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Post invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Post Invalid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Test Event Post Invalid data Have Property Error\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"дата\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Put valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Put Valid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\npm.test(\"Test Event Put Valid data Have Right Response Data\", function () {\r\n    const jsonData = pm.response.json();\r\n    pm.expect(jsonData.name).to.eql(\"Название мероприятия 2\");\r\n    pm.expect(jsonData.date).to.eql(\"21.02.2026\");\r\n    pm.expect(jsonData.description).to.eql(\"Описание мероприятия\");\r\n    pm.expect(jsonData.level_name).to.eql(\"Вологда\");\r\n});\r\npm.test(\"Test Event Put Valid data Have Property Id\", function () {\r\n    const jsonData = pm.response.json();\r\n    pm.expect(jsonData).to.have.property(\"id\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия 2\",\r\n    \"date\": \"21.02.2026\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Put invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Put Invalid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\npm.test(\"Test Event Put Invalid data Have Property Error\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"дата\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Event Delete Have Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(204);\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/events/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "events",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Participation teacher",
+      "item": [
+        {
+          "name": "Participation teacher Get",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Get Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Participation teacher Get To Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation teacher Get by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Get By id Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Participation teacher Get By id To Not Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.not.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation teacher Post valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Post Valid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Test Participation teacher Post Valid data Have Right Response Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const item = jsonData[0];",
+                  "    pm.expect(item.event_name).to.eql(\"Мероприятииииие\");",
+                  "    pm.expect(item.description).to.eql(\"оно было крутое ваще все молодцы\");",
+                  "    pm.expect(item.level_name).to.eql(\"Вологда\");",
+                  "    pm.expect(item.event_date).to.eql(\"20.06.2026\");",
+                  "    pm.expect(item.participant_name).to.eql(\"Осина Галина Михайловна\");",
+                  "    pm.expect(item.results).to.eql(\"1 место, диплм, Награды\");",
+                  "});",
+                  "pm.test(\"Test Participation teacher Post Valid data Have Right Year Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0].year).to.eql(\"2025-2026\");",
+                  "});",
+                  "pm.test(\"Test Participation teacher Post Valid data Have Property Id\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0]).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_name\":\"Мероприятииииие\",\r\n    \"description\":\"оно было крутое ваще все молодцы\",\r\n    \"level_name\":\"Вологда\",\r\n    \"event_date\":\"20.06.2026\",\r\n    \"full_name\":\"Осина Галина Михайловна\",\r\n    \"result\":\"1 место\",\r\n    \"diplomas\":\"диплм\",\r\n    \"awards\":\"Награды\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation teacher Post invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Post Invalid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Test Participation teacher Post Invalid data Have Property Error\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"дата\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation teacher Put valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Put Valid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Test Participation teacher Put Valid data Have Right Response Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const item = jsonData[0];",
+                  "    pm.expect(item.event_name).to.eql(\"Мероприятииииие\");",
+                  "    pm.expect(item.description).to.eql(\"оно было крутое ваще все молодцы\");",
+                  "    pm.expect(item.level_name).to.eql(\"Вологда\");",
+                  "    pm.expect(item.event_date).to.eql(\"20.06.2026\");",
+                  "    pm.expect(item.participant_name).to.eql(\"Осина Галина Михайловна\");",
+                  "    pm.expect(item.results).to.eql(\"3 место, Диплом, Награды\");",
+                  "});",
+                  "pm.test(\"Test Participation teacher Put Valid data Have Right Year Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0].year).to.eql(\"2025-2026\");",
+                  "});",
+                  "pm.test(\"Test Participation teacher Put Valid data Have Property Id\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0]).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_name\":\"Мероприятииииие\",\r\n    \"description\":\"оно было крутое ваще все молодцы\",\r\n    \"level_name\":\"Вологда\",\r\n    \"event_date\":\"20.06.2026\",\r\n    \"full_name\":\"Осина Галина Михайловна\",\r\n    \"result\":\"3 место\",\r\n    \"diplomas\":\"Диплом\",\r\n    \"awards\":\"Награды\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation teacher Put invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Put Invalid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Test Participation teacher Put Invalid data Have Property Error\", function () {",
+                  "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"дата\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation teacher Delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation teacher Delete Have Right Status Code\",",
+                  "    function () {",
+                  "        pm.response.to.have.status(204);",
+                  "    }",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/teachers/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "teachers",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Participation student",
+      "item": [
+        {
+          "name": "Participation student Get",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Get Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Participation student Get To Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation student Get by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Get By id Right Status Code\",\r\n    function () {\r\n        pm.response.to.have.status(200);\r\n    }\r\n);\r\npm.test(\"Test Participation student Get By id To Not Be Array\",\r\n    function () {\r\n        pm.expect(pm.response.json()).to.not.be.an('array');\r\n    }\r\n);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students/2",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation student Post valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Post Valid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Test Participation student Post Valid data Have Right Response Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const item = jsonData[0];",
+                  "    pm.expect(item.event_name).to.eql(\"Мероприятииииие\");",
+                  "    pm.expect(item.description).to.eql(\"оно было крутое ваще все молодцы\");",
+                  "    pm.expect(item.level_name).to.eql(\"Вологда\");",
+                  "    pm.expect(item.event_date).to.eql(\"20.06.2026\");",
+                  "    pm.expect(item.participant_name).to.eql(\"Шигин Илья Иванович\");",
+                  "    pm.expect(item.results).to.eql(\"1 место, диплм, Награды\");",
+                  "    pm.expect(item.group).to.eql(\"ИСП-423т\");",
+                  "    pm.expect(item.mentor).to.eql(\"Осина Галина Михайловна\");",
+                  "});",
+                  "pm.test(\"Test Participation student Post Valid data Have Right Year Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0].year).to.eql(\"2025-2026\");",
+                  "});",
+                  "pm.test(\"Test Participation student Post Valid data Have Property Id\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0]).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_name\":\"Мероприятииииие\",\r\n    \"description\":\"оно было крутое ваще все молодцы\",\r\n    \"level_name\":\"Вологда\",\r\n    \"event_date\":\"20.06.2026\",\r\n    \"full_name\":\"Шигин Илья Иванович\",\r\n    \"result\":\"1 место\",\r\n    \"diplomas\":\"диплм\",\r\n    \"awards\":\"Награды\",\r\n    \"group\":\"ИСП-423т\",\r\n    \"mentor\":\"Осина Галина Михайловна\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation student Post invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Post Invalid data Have Right Status Code\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Test Participation student Post Invalid data Have Property Error\", function () {\r\n    pm.expect(pm.response.json()).to.have.property(\"error\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"дата\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation student Put valid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Put Valid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Test Participation student Put Valid data Have Right Response Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    const item = jsonData[0];",
+                  "    pm.expect(item.event_name).to.eql(\"Мероприятииииие\");",
+                  "    pm.expect(item.description).to.eql(\"оно было крутое ваще все молодцы\");",
+                  "    pm.expect(item.level_name).to.eql(\"Вологда\");",
+                  "    pm.expect(item.event_date).to.eql(\"20.06.2026\");",
+                  "    pm.expect(item.participant_name).to.eql(\"Шигин Илья Иванович\");",
+                  "    pm.expect(item.results).to.eql(\"3 место, Диплом, Награды\");",
+                  "    pm.expect(item.group).to.eql(\"ИСП-423т\");",
+                  "    pm.expect(item.mentor).to.eql(\"Осина Галина Михайловна\");",
+                  "});",
+                  "pm.test(\"Test Participation student Put Valid data Have Right Year Data\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0].year).to.eql(\"2025-2026\");",
+                  "});",
+                  "pm.test(\"Test Participation student Put Valid data Have Property Id\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData[0]).to.have.property(\"id\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"event_name\":\"Мероприятииииие\",\r\n    \"description\":\"оно было крутое ваще все молодцы\",\r\n    \"level_name\":\"Вологда\",\r\n    \"event_date\":\"20.06.2026\",\r\n    \"full_name\":\"Шигин Илья Иванович\",\r\n    \"result\":\"3 место\",\r\n    \"diplomas\":\"Диплом\",\r\n    \"awards\":\"Награды\",\r\n    \"group\":\"ИСП-423т\",\r\n    \"mentor\":\"Осина Галина Михайловна\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation student Put invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Put Invalid data Have Right Status Code\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test(\"Test Participation student Put Invalid data Have Property Error\", function () {",
+                  "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Название мероприятия\",\r\n    \"date\": \"дата\",\r\n    \"description\": \"Описание мероприятия\",\r\n    \"level_name\": \"Вологда\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Participation student Delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Test Participation student Delete Have Right Status Code\",",
+                  "    function () {",
+                  "        pm.response.to.have.status(204);",
+                  "    }",
+                  ");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:5000/api/participation/students/3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "participation",
+                "students",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
